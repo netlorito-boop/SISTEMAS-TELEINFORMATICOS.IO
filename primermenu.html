@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Competencias - Técnico en Sistemas Teleinformáticos</title>
+  <style>
+    :root {
+      --pastel-blue: #c4b2ee;
+      --pastel-green: #e5a5ee;
+      --pastel-pink: #ffb3c1;
+      --pastel-purple: #eae6f7;
+      --text-dark: #2c2c2c;
+      --card-bg: #faf8f8;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 100px 20px;
+      background-color: #eee7e7;
+      color: var(--text-dark);
+      transition: background-color 0.5s, color 0.5s;
+    }
+
+    body.dark {
+      background-color: #1c1c1c;
+      color: #e0e0e0;
+    }
+
+    header {
+      background-color: var(--pastel-purple);
+      color: rgb(56, 55, 56);
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      min-height: 70px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .competencia {
+      background-color: var(--card-bg);
+      border-left: 12px solid var(--pastel-green);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease, opacity 1s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .competencia:hover {
+      transform: translateY(-6px);
+    }
+
+    .visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    .competencia h2:hover {
+      color: #222;
+      transform: scale(1.02);
+    }
+
+    h2 {
+      color: var(--pastel-blue);
+      margin-top: 0;
+      transition: all 0.3s ease;
+    }
+
+    ul {
+      padding-left: 20px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      background-color: var(--pastel-pink);
+      color: #333;
+      font-size: 0.9em;
+      margin-top: 50px;
+    }
+
+    body.dark .footer {
+      background-color: #333;
+      color: #ddd;
+    }
+
+    .competencia-con-imagen {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .competencia-con-imagen img {
+      margin-left: 20px;
+      border-radius: 8px;
+      width: 200px;
+      height: 200px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    #toggleTheme, #scrollTopBtn {
+      position: fixed;
+      right: 20px;
+      background-color: var(--pastel-green);
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+      z-index: 999;
+    }
+
+    #toggleTheme {
+      top: 20px;
+    }
+
+    #scrollTopBtn {
+      bottom: 30px;
+      display: none;
+    }
+
+    body.dark #toggleTheme, body.dark #scrollTopBtn {
+      background-color: #444;
+    }
+
+    /* 📏 Barra de progreso */
+    #progressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 5px;
+      background-color: var(--pastel-blue);
+      z-index: 1000;
+      transition: width 0.25s ease;
+    }
+
+        /* 🌸 BOTONES KAWAII */
+    nav.menu-principal a {
+      background-color: #f9a9c4;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 22px;
+      border-radius: 20px;
+      font-family: 'Comic Sans MS', cursive, sans-serif; /* estilo tierno */
+      font-size: 15px;
+      border: 2px solid #f5c1d8;
+      box-shadow: 2px 3px 0px #f5c1d8;
+      transition: all 0.2s ease-in-out;
+    }
+
+    nav.menu-principal a:hover {
+      background-color: #f47aa2;
+      box-shadow: 3px 4px 0px #eaa1bd;
+    }
+
+    body.dark-mode nav.menu-principal {
+      background-color: #2d2d2d;
+    }
+
+    body.dark-mode nav.menu-principal a {
+      background-color: #f9a9c4;
+      color: #fff;
+    }
+
+  </style>
+</head>
+<body>
+
+    <nav class="menu-principal" aria-label="Menú principal">
+    <ul role="menubar">
+
+      <li><a href="index.html">¿QUE ES SENA?</a></li>
+  
+    </ul>
+  </nav>
+
+  <!-- Barra de progreso de lectura -->
+  <div id="progressBar"></div>
+
+  <!-- Botones -->
+  <button id="toggleTheme">🌙 Modo oscuro</button>
+  <button id="scrollTopBtn">⬆ Arriba</button>
+
+  <header>
+    <h1 id="tituloAnimado"></h1>
+    <h3>El Sena tiene convenio con la institución educativa Camilo Daza y estas son sus competencias fundamentales</h3>
+  </header>
+
+  <div class="container">
+    <div class="competencia competencia-con-imagen fade">
+      <div>
+        <h2>✅ 1. Verificación del funcionamiento de la red de datos</h2>
+        <ul>
+          <li><strong>Código norma:</strong> 280102129</li>
+          <li><strong>Duración:</strong> 336 horas</li>
+          <li><strong>Resultados de aprendizaje (RAP):</strong>
+            <ul>
+              <li>Definir parámetros y recursos de la red según normativa de telecomunicaciones.</li>
+              <li>Comprobar conectividad de la red.</li>
+              <li>Documentar acciones realizadas en la red.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <img src="reddedatos...png" alt="Red de datos" />
+    </div>
+
+    <div class="competencia fade">
+      <h2>✅ 2. Mantenimiento de los equipos de cómputo</h2>
+      <ul>
+        <li><strong>Código norma:</strong> 220501001</li>
+        <li><strong>Duración:</strong> 336 horas</li>
+        <li><strong>Resultados de aprendizaje (RAP):</strong>
+          <ul>
+            <li>Preparar el mantenimiento de equipos de cómputo.</li>
+            <li>Realizar mantenimiento integral (preventivo/correctivo).</li>
+            <li>Verificar operación del sistema computacional.</li>
+            <li>Documentar mantenimiento de los equipos.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="competencia fade">
+      <h2>✅ 3. Operación de herramientas informáticas</h2>
+      <ul>
+        <li><strong>Código norma:</strong> 220501121</li>
+        <li><strong>Duración:</strong> 240 horas</li>
+        <li><strong>Resultados de aprendizaje (RAP):</strong>
+          <ul>
+            <li>Caracterizar herramientas informáticas según el contexto tecnológico.</li>
+            <li>Implementar componentes de herramientas tecnológicas.</li>
+            <li>Planificar la información considerando criterios de ciberseguridad.</li>
+            <li>Documentar la gestión de la información.</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 Servicio Nacional de Aprendizaje (SENA) - Técnico en Sistemas Teleinformáticos
+  </div>
+
+  <!-- 🎯 JavaScript final -->
+  <script>
+    // Título animado
+    const textoTitulo = "COMPETENCIAS DE LA TÉCNICA DE SISTEMAS TELEINFORMÁTICOS";
+    const titulo = document.getElementById('tituloAnimado');
+    let i = 0;
+    function escribirTitulo() {
+      if (i < textoTitulo.length) {
+        titulo.innerHTML += textoTitulo.charAt(i);
+        i++;
+        setTimeout(escribirTitulo, 40);
+      }
+    }
+    escribirTitulo();
+
+    // Modo oscuro
+    const themeBtn = document.getElementById('toggleTheme');
+    themeBtn.onclick = () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? "☀ Modo claro" : "🌙 Modo oscuro";
+    };
+
+    // Mostrar/ocultar botón de volver arriba
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      scrollBtn.style.display = window.scrollY > 300 ? 'block' : 'none';
+
+      // Barra de progreso
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById("progressBar").style.width = scrolled + "%";
+    });
+
+    scrollBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Mostrar elementos al hacer scroll
+    const fadeElems = document.querySelectorAll('.fade');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 200); // efecto en cascada
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeElems.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+
+
+

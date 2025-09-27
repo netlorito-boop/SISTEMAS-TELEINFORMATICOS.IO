@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Técnica Sistemas Teleinformáticos</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      line-height: 1.8;
+      background-color: #fff8f0;
+      color: #444;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 0.5s, color 0.5s;
+    }
+    body.dark-mode { background-color: #222; color: #ddd; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background-color: #fff;
+      transition: background-color 0.5s;
+    }
+    body.dark-mode .container { background-color: #333; }
+
+    h1 { color: #a26ea1; text-align: center; font-size: 2.8em; min-height: 80px; }
+    h2 { color: #86a8cf; font-size: 1.8em; margin-top: 40px; }
+    p, ul { font-size: 1.1em; margin: 20px 0; }
+    em { color: #f28585; font-weight: bold; }
+    strong { font-weight: bold; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background-color: #fce1e4;
+      color: #555;
+      margin-top: 50px;
+    }
+    body.dark-mode footer { background-color: #444; color: #ccc; }
+
+    img { display: block; margin: 30px auto; width: 200px; height: 250px; }
+
+    ul { padding-left: 20px; }
+    ul li { margin-bottom: 10px; }
+
+    #themeToggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #a26ea1;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      z-index: 1000;
+      transition: background-color 0.3s;
+    }
+    #themeToggle:hover { background-color: #7e4c7e; }
+    body.dark-mode #themeToggle { background-color: #737373; }
+
+    /* 🌸 MENÚ KAWAII */
+    nav.menu-principal {
+      background-color: #ffe6ef;
+      padding: 20px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      border-bottom: 3px solid #f9c4d2;
+    }
+    nav.menu-principal ul { list-style: none; margin: 0; padding: 0; }
+    nav.menu-principal li { display: inline-block; margin: 0 12px; }
+    nav.menu-principal a {
+      background-color: #f9a9c4;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 22px;
+      border-radius: 20px;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      font-size: 15px;
+      border: 2px solid #f5c1d8;
+      box-shadow: 2px 3px 0px #f5c1d8;
+      transition: all 0.2s ease-in-out;
+    }
+    nav.menu-principal a:hover {
+      background-color: #f47aa2;
+      box-shadow: 3px 4px 0px #eaa1bd;
+    }
+    body.dark-mode nav.menu-principal { background-color: #2d2d2d; }
+    body.dark-mode nav.menu-principal a { background-color: #f9a9c4; color: #fff; }
+
+    /* --- Intro overlay --- */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ff7aa2 0%, #ff96b5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      color: white;
+      flex-direction: column;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      visibility: visible;
+      opacity: 1;
+    }
+    #intro-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .intro-inner { text-align: center; padding: 20px 30px; }
+    .intro-text {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      font-size: 34px;
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+    }
+    .intro-cursor {
+      display: inline-block;
+      width: 12px;
+      height: 36px;
+      vertical-align: middle;
+      background: rgba(255,255,255,0.95);
+      margin-left: 6px;
+      animation: blink 0.8s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+</head>
+<body>
+
+  <!-- Intro -->
+  <div id="intro-overlay">
+    <div class="intro-inner">
+      <div class="intro-text" id="introText"></div>
+      <div class="intro-cursor" id="introCursor"></div>
+    </div>
+  </div>
+
+  <nav class="menu-principal" aria-label="Menú principal">
+    <ul role="menubar">
+      <li><a href="primermenu.html">Conecta con Nosotros</a></li>
+      <li><a href="guias.html">GUÍAS</a></li>
+    </ul>
+  </nav>
+
+  <button id="themeToggle">🌙 Modo oscuro</button>
+
+  <div class="container">
+    <h1>Técnica Sistemas Teleinformáticos de la institución educativa Camilo Daza</h1>
+
+    <img src="logosena.png" alt="Logo SENA" />
+
+    <p>
+      En los grados <strong>décimo</strong> y <strong>undécimo</strong>, los estudiantes comienzan a tomar decisiones que pueden definir su futuro. Por eso, muchos colegios en Colombia han integrado programas del <em>SENA</em> para brindarles a los jóvenes la oportunidad de graduarse no solo como bachilleres, sino también con una formación técnica.
+    </p>
+
+    <h2>¿Qué es el SENA?</h2>
+    <p>
+      El <strong>Servicio Nacional de Aprendizaje</strong> es una entidad pública que ofrece educación técnica gratuita. Sus programas están diseñados para preparar a los estudiantes en áreas como sistemas, salud, diseño, contabilidad, entre muchas otras.
+    </p>
+
+    <p>
+      El SENA no solo te enseña una profesión, también te conecta con el mundo laboral, ofrece prácticas empresariales y te permite seguir estudiando en niveles tecnológicos o universitarios.
+    </p>
+
+    <h2>¿Cómo funciona desde el colegio?</h2>
+    <p>
+      Gracias a la <em>articulación educativa</em>, los estudiantes de grado 10° y 11° pueden inscribirse en programas técnicos del SENA sin salir del colegio. Los docentes del SENA dictan clases dentro de la jornada escolar y los contenidos se integran a las asignaturas.
+    </p>
+
+    <p>
+      Al finalizar el ciclo, los estudiantes reciben dos títulos: su diploma de bachiller y un título de técnico del SENA, lo cual les abre muchas puertas para trabajar o seguir estudiando.
+    </p>
+
+    <h2>Algunos programas que podrías estudiar</h2>
+    <ul>
+      <li>Técnica en Sistemas Teleinformáticos</li>
+      <li>Técnica Agroindustria</li>
+      <li>Técnico en Asistencia Administrativa</li>
+      <li>Técnico en Sistemas Eléctricos y Residenciales</li>
+      <li>Técnica de Patronaje</li>
+    </ul>
+
+    <h2>Beneficios para ti como estudiante</h2>
+    <ul>
+      <li>Prácticas reales en empresas</li>
+      <li>Oportunidades laborales más rápido</li>
+      <li>Continúa en el SENA con programas tecnológicos</li>
+      <li>Inicia tu propia idea de negocio</li>
+    </ul>
+
+    <h2>Tu futuro comienza hoy</h2>
+    <p>
+      Si estás en décimo o undécimo, pregunta en tu colegio por los programas que tienen con el SENA. Aprovecha esta oportunidad de aprender más, de crecer y de prepararte para lo que viene.
+    </p>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Colegio en Articulación con el SENA | Proyecto Educativo Juvenil</p>
+  </footer>
+
+  <script>
+    // Intro typing
+    document.addEventListener('DOMContentLoaded', () => {
+      const overlay = document.getElementById('intro-overlay');
+      const introTextEl = document.getElementById('introText');
+      const introCursor = document.getElementById('introCursor');
+      const frase = "Técnica Sistemas Teleinformáticos";
+      let i = 0;
+      const speed = 70;
+
+      function typeNext() {
+        if (i <= frase.length) {
+          introTextEl.textContent = frase.slice(0, i);
+          i++;
+          setTimeout(typeNext, speed);
+        } else {
+          setTimeout(() => {
+            overlay.classList.add('hidden');
+            introCursor.style.display = 'none';
+          }, 800);
+        }
+      }
+      typeNext();
+
+      // Skip intro al hacer clic
+      overlay.addEventListener('click', () => {
+        overlay.classList.add('hidden');
+        introCursor.style.display = 'none';
+      });
+    });
+
+    // Botón de tema
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      toggle.textContent = document.body.classList.contains('dark-mode') ? "☀ Modo claro" : "🌙 Modo oscuro";
+    });
+  </script>
+
+</body>
+</html>

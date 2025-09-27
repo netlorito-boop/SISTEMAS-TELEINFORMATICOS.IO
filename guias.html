@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Guías - SENA</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      line-height: 1.8;
+      background-color: #fff8f0;
+      color: #444;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 0.5s, color 0.5s;
+    }
+
+    body.dark-mode {
+      background-color: #222;
+      color: #ddd;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background-color: #fff;
+      transition: background-color 0.5s;
+    }
+
+    body.dark-mode .container {
+      background-color: #333;
+    }
+
+    h1 {
+      color: #a26ea1;
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 30px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background-color: #fce1e4;
+      color: #555;
+      margin-top: 50px;
+    }
+
+    body.dark-mode footer {
+      background-color: #444;
+      color: #ccc;
+    }
+
+    /* 🌸 MENÚ KAWAII */
+    nav.menu-principal {
+      background-color: #ffe6ef;
+      padding: 20px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      border-bottom: 3px solid #f9c4d2;
+    }
+
+    nav.menu-principal ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav.menu-principal li {
+      display: inline-block;
+      margin: 0 12px;
+    }
+
+    nav.menu-principal a {
+      background-color: #f9a9c4;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 22px;
+      border-radius: 20px;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      font-size: 15px;
+      border: 2px solid #f5c1d8;
+      box-shadow: 2px 3px 0px #f5c1d8;
+      transition: all 0.2s ease-in-out;
+    }
+
+    nav.menu-principal a:hover {
+      background-color: #f47aa2;
+      box-shadow: 3px 4px 0px #eaa1bd;
+    }
+
+    body.dark-mode nav.menu-principal {
+      background-color: #2d2d2d;
+    }
+
+    body.dark-mode nav.menu-principal a {
+      background-color: #f9a9c4;
+      color: #fff;
+    }
+
+    /* 🌸 BOTÓN KAWAII PARA PDF */
+    .pdf-btn {
+      display: inline-block;
+      background-color: #f9a9c4;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 15px 25px;
+      border-radius: 25px;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      border: 2px solid #f5c1d8;
+      box-shadow: 3px 4px 0px #f5c1d8;
+      transition: all 0.2s ease-in-out;
+      margin-top: 20px;
+    }
+
+    .pdf-btn:hover {
+      background-color: #f47aa2;
+      box-shadow: 4px 5px 0px #eaa1bd;
+    }
+
+    /* 📄 PDF incrustado */
+    .pdf-viewer {
+      margin-top: 30px;
+      border: 3px solid #f9c4d2;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(249, 169, 196, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="menu-principal">
+    <ul>
+      <li><a href="index.html">¿QUE ES SENA?</a></li>
+      <li><a href="primermenu.html">Conecta con Nosotros</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>📘 Guías de Estudio</h1>
+
+    <p>Aquí podrás ver y descargar las guías en PDF de la tecnica SISTEMAS TELEINFORMATICAS.</p>
+
+     <h1>GUIA 1</h1>
+    <!-- 🌸 BOTÓN PARA ABRIR PDF EN OTRA PESTAÑA -->
+    <a class="pdf-btn" href="Guia 1. herramientas ofimaticas.pdf" target="_blank">🌸 Abrir Guía en PDF</a>
+
+    <!-- 📄 PDF INCRUSTADO -->
+    <div class="pdf-viewer">
+      <embed src="Guia 1. herramientas ofimaticas.pdf" type="application/pdf" width="100%" height="600px" />
+       
+
+     <h1>GUIA 2</h1>
+
+     <a class="pdf-btn" href="GuÍa 2. Fundamento de Redes.pdf" target="_blank">🌸 Abrir Guía en PDF</a> <p></p>
+  
+      <embed src="GuÍa 2. Fundamento de Redes.pdf" type="application/pdf" width="100%" height="600px" />
+
+    
+     <h1>GUIA 2</h1>
+
+     <a class="pdf-btn" href="Guía_3_Arquitectura interna de computadores.pdf" target="_blank">🌸 Abrir Guía en PDF</a> <p></p>
+  
+      <embed src="Guía_3_Arquitectura interna de computadores.pdf" type="application/pdf" width="100%" height="600px" />
+
+     <h1>GUIA 4</h1>
+
+     <a class="pdf-btn" href="guia 4.pdf" target="_blank">🌸 Abrir Guía en PDF</a> <p></p>
+  
+      <embed src="guia 4.pdf" type="application/pdf" width="100%" height="600px" />
+
+     <h1>GUIA 5</h1>
+
+     <a class="pdf-btn" href="guia5.pdf" target="_blank">🌸 Abrir Guía en PDF</a> <p></p>
+  
+      <embed src="guia5.pdf" type="application/pdf" width="100%" height="600px" />
+
+     <h1>GUIA 6</h1>
+
+     <a class="pdf-btn" href="guia6.pdf" target="_blank">🌸 Abrir Guía en PDF</a> <p></p>
+  
+      <embed src="guia6.pdf" type="application/pdf" width="100%" height="600px" />
+
+     <h1>GUIA 9</h1>
+
+     <a class="pdf-btn" href="guia9.pdf" target="_blank">🌸 Abrir Guía en PDF</a> <p></p>
+  
+      <embed src="guia9.pdf" type="application/pdf" width="100%" height="600px" />
+
+     <h1>GUIA 10</h1>
+
+     <a class="pdf-btn" href="guia10.pdf" target="_blank">🌸 Abrir Guía en PDF</a> <p></p>
+  
+      <embed src="guia10.pdf" type="application/pdf" width="100%" height="600px" />
+
+     <h1>GUIA 11</h1>
+
+     <a class="pdf-btn" href="guia11.pdf" target="_blank">🌸 Abrir Guía en PDF</a> <p></p>
+  
+      <embed src="guia11.pdf" type="application/pdf" width="100%" height="600px" />
+
+     <h1>GUIA 12</h1>
+
+     <a class="pdf-btn" href="guia12.pdf" target="_blank">🌸 Abrir Guía en PDF</a> <p></p>
+  
+      <embed src="guia12.pdf" type="application/pdf" width="100%" height="600px" />
+
+     <h1>GUIA 13</h1>
+
+     <a class="pdf-btn" href="guia13.pdf" target="_blank">🌸 Abrir Guía en PDF</a> <p></p>
+  
+      <embed src="guia13.pdf" type="application/pdf" width="100%" height="600px" />
+
+     <h1>GUIA 14</h1>
+
+     <a class="pdf-btn" href="guia14.pdf" target="_blank">🌸 Abrir Guía en PDF</a> <p></p>
+  
+      <embed src="guia14.pdf" type="application/pdf" width="100%" height="600px" />
+
+ 
+    </div>
+   
+   
+  <footer>
+    <p>&copy; 2025 Colegio en Articulación con el SENA | Proyecto Educativo Juvenil</p>
+  </footer>
+
+</body>
+</html>
